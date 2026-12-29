@@ -713,9 +713,11 @@ nav button.active,#switch{background:var(--green);color:white}
 nav button:hover,#controls button:hover{filter:brightness(.95)}
 #controls{right:22px;bottom:35px;display:grid;gap:2px}
 #controls button{width:44px;height:44px;border-radius:12px;padding:0}
-#controls button:first-child{margin-bottom:10px}
-#controls button:nth-child(2){border-radius:12px 12px 0 0}
-#controls button:last-child{border-radius:0 0 12px 12px}
+#mrt{margin-bottom:6px}
+#mrt.on{background:#1b4f9c;color:white}
+#fit{margin-bottom:10px}
+#plus{border-radius:12px 12px 0 0}
+#minus{border-radius:0 0 12px 12px}
 #switch{display:none}
 .pin{position:absolute;width:40px;height:40px;left:-20px;top:-44px;background:var(--c);color:white;border:3px solid white;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);box-shadow:-2px 3px 6px #293d3b40}
 .pin .icon{transform:rotate(45deg);width:21px;height:21px}
@@ -798,6 +800,9 @@ nav{top:8px}
 .credits a:hover{text-decoration:underline}
 #sheet>.row{position:sticky;top:0;z-index:2;background:var(--paper);box-shadow:0 -14px var(--paper),0 5px var(--paper);border-radius:0}
 .photo-caption:not(:empty){padding-top:8px;text-align:center;font-size:14px}
+.mrt-tip{font:600 12px date,sans-serif;color:#1b4f9c;background:#fffefb;border:1px solid #cddaf0;border-radius:8px;padding:3px 8px;box-shadow:0 2px 8px #18325426}
+.mrt-tip b{font-weight:700;margin-right:4px;opacity:.75}
+.mrt-tip:before{border-top-color:#cddaf0}
 </style>
 <body>
 <aside>
@@ -1782,6 +1787,7 @@ nav{top:8px}
   }
 ]
 </script><script>const icons={"heart": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />", "shopping-bag": "<path d=\"M16 10a4 4 0 0 1-8 0\" />\n  <path d=\"M3.103 6.034h17.794\" />\n  <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />", "palette": "<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" />\n  <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "paintbrush": "<path d=\"m14.622 17.897-10.68-2.913\" />\n  <path d=\"M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z\" />\n  <path d=\"M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15\" />", "coffee": "<path d=\"M10 2v2\" />\n  <path d=\"M14 2v2\" />\n  <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" />\n  <path d=\"M6 2v2\" />", "store": "<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\" />\n  <path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\" />\n  <path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\" />", "cake-slice": "<path d=\"M16 13H3\" />\n  <path d=\"M16 17H3\" />\n  <path d=\"m7.2 7.9-3.388 2.5A2 2 0 0 0 3 12.01V20a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-8.654c0-2-2.44-6.026-6.44-8.026a1 1 0 0 0-1.082.057L10.4 5.6\" />\n  <circle cx=\"9\" cy=\"7\" r=\"2\" />", "train-front": "<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\" />\n  <path d=\"m9 15-1-1\" />\n  <path d=\"m15 15 1-1\" />\n  <path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\" />\n  <path d=\"m8 19-2 3\" />\n  <path d=\"m16 19 2 3\" />", "trees": "<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0\" />\n  <path d=\"M7 16v6\" />\n  <path d=\"M13 19v3\" />\n  <path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\" />", "gift": "<path d=\"M12 7v14\" />\n  <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" />\n  <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" />\n  <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 6v6l4 2\" />", "banknote": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n  <path d=\"M6 12h.01M18 12h.01\" />", "x": "<path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />", "plus": "<path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />", "list": "<path d=\"M3 5h.01\" />\n  <path d=\"M3 12h.01\" />\n  <path d=\"M3 19h.01\" />\n  <path d=\"M8 5h13\" />\n  <path d=\"M8 12h13\" />\n  <path d=\"M8 19h13\" />", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" />\n  <path d=\"M15 5.764v15\" />\n  <path d=\"M9 3.236v15\" />", "external-link": "<path d=\"M15 3h6v6\" />\n  <path d=\"M10 14 21 3\" />\n  <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />", "images": "<path d=\"m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16\" />\n  <path d=\"M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2\" />\n  <circle cx=\"13\" cy=\"7\" r=\"1\" fill=\"currentColor\" />\n  <rect x=\"8\" y=\"2\" width=\"14\" height=\"14\" rx=\"2\" />", "arrow-up-right": "<path d=\"M7 7h10v10\" />\n  <path d=\"M7 17 17 7\" />", "navigation": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "flower-2": "<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\" />\n  <circle cx=\"12\" cy=\"8\" r=\"2\" />\n  <path d=\"M12 10v12\" />\n  <path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5\" />\n  <path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5\" />", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" />\n  <path d=\"M7 2v20\" />\n  <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\" />", "croissant": "<path d=\"M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487\" />\n  <path d=\"M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132\" />\n  <path d=\"M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42\" />\n  <path d=\"M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14\" />\n  <path d=\"M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676\" />", "camera": "<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" />", "shirt": "<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23\" />"}
+</script><script>const mrt={"line":[[13.72961,100.47397],[13.73491,100.47137],[13.73596,100.47107],[13.75743,100.46916],[13.7581,100.46923],[13.75875,100.46947],[13.75913,100.46971],[13.76283,100.47283],[13.7691,100.47821],[13.77145,100.48036],[13.77216,100.48113],[13.7744,100.48301],[13.77686,100.48476],[13.78018,100.4876],[13.78104,100.48878],[13.78958,100.50238],[13.79038,100.50332],[13.80053,100.5109],[13.80167,100.51142],[13.80339,100.51184],[13.80388,100.51217],[13.80421,100.51256],[13.80491,100.51385],[13.80644,100.51994],[13.80641,100.52915],[13.80587,100.53318],[13.80558,100.53431],[13.8051,100.53558],[13.80379,100.53804],[13.80205,100.54194],[13.80086,100.54439],[13.80054,100.54472],[13.79834,100.54592],[13.79818,100.54611],[13.79798,100.54677],[13.79811,100.54922],[13.79857,100.55037],[13.79928,100.55104],[13.80835,100.55631],[13.81034,100.55715],[13.8123,100.55761],[13.81297,100.55788],[13.81353,100.55831],[13.81376,100.5587],[13.81394,100.55931],[13.8139,100.55986],[13.80693,100.57222],[13.80591,100.57394],[13.8053,100.57451],[13.8044,100.57486],[13.77111,100.57327],[13.77037,100.5731],[13.76908,100.57248],[13.76147,100.56663],[13.76022,100.56599],[13.75958,100.56579],[13.75741,100.56525],[13.75354,100.56446],[13.74342,100.5622],[13.73954,100.56188],[13.73546,100.56126],[13.73488,100.56102],[13.73348,100.56018],[13.73296,100.55997],[13.72984,100.55997],[13.72611,100.56048],[13.72487,100.56057],[13.72314,100.56023],[13.7213,100.55964],[13.72089,100.55933],[13.72062,100.55868],[13.72059,100.55798],[13.72065,100.5578],[13.72302,100.55189],[13.7296,100.53605],[13.73127,100.5322],[13.73205,100.53011],[13.73817,100.51529],[13.73879,100.51431],[13.74672,100.50418],[13.74695,100.50307],[13.74725,100.4955],[13.7472,100.49519],[13.74703,100.49485],[13.74672,100.49461],[13.74637,100.49451],[13.7456,100.49452],[13.74304,100.49483],[13.74204,100.49465],[13.74082,100.49408],[13.74017,100.49356],[13.73946,100.49277],[13.73874,100.49135],[13.73847,100.49026],[13.73825,100.4835],[13.73812,100.48279],[13.7379,100.48219],[13.7376,100.48169],[13.73708,100.48114],[13.73184,100.47777],[13.73128,100.4771],[13.72896,100.47276],[13.72782,100.47109],[13.71795,100.45274],[13.71323,100.43835],[13.71086,100.40949]],"stations":[["BL01","ท่าพระ",13.72965,100.47404],["BL02","จรัญฯ 13",13.74017,100.47071],["BL03","ไฟฉาย",13.7558,100.46932],["BL04","บางขุนนนท์",13.76333,100.4733],["BL05","บางยี่ขัน",13.77738,100.48526],["BL06","สิรินธร",13.78387,100.49333],["BL07","บางพลัด",13.79241,100.50489],["BL08","บางอ้อ",13.79898,100.50979],["BL09","บางโพ",13.80641,100.52103],["BL10","เตาปูน",13.80616,100.53078],["BL11","บางซื่อ",13.80239,100.54105],["BL12","กำแพงเพชร",13.79795,100.54788],["BL13","สวนจตุจักร",13.80296,100.55328],["BL14","พหลโยธิน",13.81288,100.56146],["BL15","ลาดพร้าว",13.8065,100.57287],["BL16","รัชดาภิเษก",13.799,100.57456],["BL17","สุทธิสาร",13.78949,100.57408],["BL18","ห้วยขวาง",13.77869,100.57357],["BL19","ศูนย์วัฒนธรรมแห่งประเทศไทย",13.76616,100.57012],["BL20","พระราม 9",13.75786,100.5653],["BL21","เพชรบุรี",13.74919,100.56342],["BL22","สุขุมวิท",13.73747,100.5615],["BL23","ศูนย์การประชุมแห่งชาติสิริกิติ์",13.72267,100.55991],["BL24","คลองเตย",13.72213,100.55437],["BL25","ลุมพินี",13.72561,100.54572],["BL26","สีลม",13.7292,100.53707],["BL27","สามย่าน",13.73206,100.53012],["BL28","หัวลำโพง",13.73757,100.51713],["BL29","วัดมังกร",13.74221,100.50991],["BL30","สามยอด",13.747,100.5023],["BL31","สนามไชย",13.74433,100.49462],["BL32","อิสรภาพ",13.73836,100.4857],["BL33","บางไผ่",13.72462,100.46508],["BL34","บางหว้า",13.72027,100.45702],["BL35","เพชรเกษม 48",13.71556,100.44545],["BL36","ภาษีเจริญ",13.71291,100.43433],["BL37","บางแค",13.71194,100.42234],["BL38","หลักสอง",13.71088,100.40948]]}
 </script><script>const $ = selector => document.querySelector(selector)
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`
 const groups = ['ทั้งหมด','เพิ่มใหม่','เลือกกัน','ไปแน่ ๆ']
@@ -1810,6 +1816,27 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map)
 const markers=L.layerGroup().addTo(map)
+map.createPane('mrt').style.zIndex=380
+const usedStations=new Set(places.map(p=>p.MRT.split(' ')[0]))
+const mrtLayer=L.layerGroup().addTo(map)
+L.polyline(mrt.line,{pane:'mrt',color:'#fff',weight:8,opacity:.78,lineCap:'round',lineJoin:'round',interactive:false}).addTo(mrtLayer)
+L.polyline(mrt.line,{pane:'mrt',color:'#1b4f9c',weight:4.5,opacity:.82,lineCap:'round',lineJoin:'round',interactive:false}).addTo(mrtLayer)
+for(const highlight of [false,true]){
+  for(const [code,name,lat,lon] of mrt.stations){
+    if(usedStations.has(name)!==highlight)continue
+    L.circleMarker([lat,lon],{
+      pane:'mrt',
+      radius:highlight?5.5:3,
+      color:'#1b4f9c',
+      weight:highlight?3:1.8,
+      fillColor:highlight?'#fff':'#f5f8fc',
+      fillOpacity:1
+    }).bindTooltip(`<b>${code}</b> MRT ${name}`,{className:'mrt-tip',direction:'top',offset:[0,-6]})
+      .on('click',e=>e.target.openTooltip())
+      .addTo(mrtLayer)
+  }
+}
+let showMrt=true
 function fit(){
   const ids=visible()
   const bounds=ids.length?ids.map(i=>places[i].coords):places.map(p=>p.coords)
@@ -1837,7 +1864,7 @@ function draw(){
         const x=screen.x+dx,y=screen.y+dy
         const overlap=occupied.some(b=>Math.abs(x-b.x)<half+b.half+4 && Math.abs(y-b.y)<(small?49:76))
         const outside=x<half||x>w-half||y<(compact?(h>720?198:h>500?163:90):110)||y>h-(compact?96:30)
-        const controls=x>w-70 && y>h-195
+        const controls=x>w-70 && y>h-245
         const inView=screen.x>=0&&screen.x<=w&&screen.y>=0&&screen.y<=h
         const score=r+(!inView?0:(outside||controls?500:0)+(overlap?220:0))
         if(score<best){best=score;point=origin.add([dx,dy]);show=!overlap}
@@ -1920,11 +1947,18 @@ document.addEventListener('click',event=>{
   if(g!==undefined||button.id==='reset'){filter=Number(g||0);savedOnly=false;refresh()}
   if(button.id==='saved'){savedOnly=!savedOnly;filter=0;refresh()}
   if(button.id==='switch'){document.body.classList.toggle('list');render()}
+  if(button.id==='mrt'){
+    showMrt=!showMrt
+    if(showMrt)mrtLayer.addTo(map)
+    else mrtLayer.remove()
+    button.classList.toggle('on',showMrt)
+    button.setAttribute('aria-pressed',showMrt)
+  }
   if(button.id==='fit')fit()
   if(button.id==='plus')map.zoomIn()
   if(button.id==='minus')map.zoomOut()
 })
-$('#controls').innerHTML=[['fit','scan','ดูทุกหมุด'],['plus','plus','ซูมเข้า'],['minus','minus','ซูมออก']].map(([id,s,label])=>`<button id="${id}" aria-label="${label}" title="${label}">${icon(s)}</button>`).join('')
+$('#controls').innerHTML=[['mrt','train-front','แสดง/ซ่อน MRT สายสีน้ำเงิน'],['fit','scan','ดูทุกหมุด'],['plus','plus','ซูมเข้า'],['minus','minus','ซูมออก']].map(([id,s,label])=>`<button id="${id}"${id==='mrt'?' class="on" aria-pressed="true"':''} aria-label="${label}" title="${label}">${icon(s)}</button>`).join('')
 $('#bulbs').innerHTML=[16,49,83,119,154,202,239,276,315,353,382].map((x,i)=>`<g transform="translate(${x} ${[9,18,21,19,13,10,18,22,21,15,6][i]}) rotate(${i%2?14:-14})"><path stroke="#365f4c" stroke-width="3" d="M0 0v5"/><ellipse cy="8" rx="3.3" ry="5" fill="${['#d65343','#edb13c','#42856a'][i%3]}"/></g>`).join('')
 const banner = $('header').cloneNode(true)
 banner.className='banner'
